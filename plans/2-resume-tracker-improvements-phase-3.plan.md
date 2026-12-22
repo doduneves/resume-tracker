@@ -13,8 +13,8 @@ isProject: false
 
 # Resume Tracker Improvements — Phase 3
 
-**Spec:** [`specs/resume-tracker-improvements.spec.md`](../specs/resume-tracker-improvements.spec.md)  
-Full context: [`plans/resume-tracker-improvements.plan.md`](resume-tracker-improvements.plan.md)
+**Spec:** [`specs/2-resume-tracker-improvements.spec.md`](../specs/2-resume-tracker-improvements.spec.md)  
+Full context: [`plans/2-resume-tracker-improvements.plan.md`](2-resume-tracker-improvements.plan.md)
 
 **Branch:** `phase/3-drawer-polish` (base: `phase/2-table-ux`; this is the branch that eventually PRs to `main`)  
 **Spec tasks:** T6–T7  

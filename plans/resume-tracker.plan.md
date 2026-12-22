@@ -36,11 +36,11 @@ isProject: true
 ## Source
 
 - Spec index: `specs/resume-tracker.spec.md`
-- Phase 1 spec (complete): `specs/resume-tracker-phase-1.spec.md`
-- Capture spec (Phase 3): `specs/resume-tracker-capture.spec.md`
+- Phase 1 spec (complete): `specs/1-resume-tracker-phase-1.spec.md`
+- Capture spec (Phase 3): `specs/deprecated/resume-tracker-capture.spec.md`
 - Improvements spec: not created yet (Phase 2)
 - Master plan: `plans/resume-tracker.plan.md` (this file)
-- Phase plans: `plans/resume-tracker-phase-1.plan.md`, `plans/resume-tracker-phase-2.plan.md`
+- Phase plans: `plans/1-resume-tracker-phase-1.plan.md`, `plans/deprecated/resume-tracker-phase-2.plan.md`
 
 ## Goal
 
@@ -51,8 +51,8 @@ Phase 1 (manual tracker CRUD) is **complete**. Next: spec and build tracker impr
 | File | Use when |
 |---|---|
 | `plans/resume-tracker.plan.md` | Full overview; all phases; track overall progress |
-| `plans/resume-tracker-phase-1.plan.md` | Build or review **Phase 1 only** on `phase/1-tracker` |
-| `plans/resume-tracker-phase-2.plan.md` | Build or review **Phase 2 only** on `phase/2-capture` |
+| `plans/1-resume-tracker-phase-1.plan.md` | Build or review **Phase 1 only** on `phase/1-tracker` |
+| `plans/deprecated/resume-tracker-phase-2.plan.md` | Build or review **Phase 2 only** on `phase/2-capture` |
 
 Per-phase files have their own YAML `todos` (that phase's tasks only). Todos are **checkboxes**, not radio buttons — to work on a single phase, open that phase's `.plan.md` in Plan Mode.
 
@@ -62,9 +62,9 @@ Each implementation phase maps to its own git branch for review. Branches merge 
 
 | Phase | Branch | Base branch | Spec | Plan file |
 |---|---|---|---|---|
-| 1 — Tracker CRUD | `phase/1-tracker` | `main` | `resume-tracker-phase-1.spec.md` | `plans/resume-tracker-phase-1.plan.md` (**complete**) |
+| 1 — Tracker CRUD | `phase/1-tracker` | `main` | `1-resume-tracker-phase-1.spec.md` | `plans/1-resume-tracker-phase-1.plan.md` (**complete**) |
 | 2 — Improvements | TBD | `main` | *future spec* | TBD |
-| 3 — Capture | `phase/2-capture` | `main` (after improvements) | `resume-tracker-capture.spec.md` | `plans/resume-tracker-phase-2.plan.md` |
+| 3 — Capture | `phase/2-capture` | `main` (after improvements) | `deprecated/resume-tracker-capture.spec.md` | `plans/deprecated/resume-tracker-phase-2.plan.md` |
 
 **Phase independence rules:**
 
@@ -75,7 +75,7 @@ Each implementation phase maps to its own git branch for review. Branches merge 
 
 ## Prerequisites
 
-- [x] Spec Phase 1 exists and is complete at `specs/resume-tracker-phase-1.spec.md`
+- [x] Spec Phase 1 exists and is complete at `specs/1-resume-tracker-phase-1.spec.md`
 - [ ] Node.js available for Vite/TypeScript build in `extension/`
 - [ ] Chrome available to load unpacked extension from `chrome://extensions`
 
@@ -101,7 +101,7 @@ Each implementation phase maps to its own git branch for review. Branches merge 
 
 **Branch:** `phase/1-tracker`  
 **Spec tasks:** T1, T2, T3, T4  
-**Plan file:** `plans/resume-tracker-phase-1.plan.md`  
+**Plan file:** `plans/1-resume-tracker-phase-1.plan.md`  
 **Shippable:** Yes — replaces Notion/spreadsheet for manual tracking; capture is not required.
 
 **Phase boundary:**
@@ -238,7 +238,7 @@ Step-by-step checks on the phase branch before merge:
 
 **Branch:** `phase/2-capture`  
 **Spec tasks:** T5, T6, T7, T8  
-**Plan file:** `plans/resume-tracker-phase-2.plan.md`  
+**Plan file:** `plans/deprecated/resume-tracker-phase-2.plan.md`  
 **Shippable:** Yes — Phase 2 **Done** checklist in the spec
 
 **Phase boundary:**
@@ -391,5 +391,5 @@ Track via YAML frontmatter `todos[].status` (source of truth for Plan Mode). Sum
 
 | Phase | Plan file | Tasks | Done |
 |---|---|---|---|
-| 1 — Tracker CRUD | `plans/resume-tracker-phase-1.plan.md` | T1–T4 | 0 / 4 |
-| 2 — Resume capture | `plans/resume-tracker-phase-2.plan.md` | T5–T8 | 0 / 4 |
+| 1 — Tracker CRUD | `plans/1-resume-tracker-phase-1.plan.md` | T1–T4 | 0 / 4 |
+| 2 — Resume capture | `plans/deprecated/resume-tracker-phase-2.plan.md` | T5–T8 | 0 / 4 |

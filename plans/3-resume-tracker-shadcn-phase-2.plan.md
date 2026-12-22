@@ -16,8 +16,8 @@ isProject: false
 
 # Resume Tracker shadcn — Phase 2
 
-**Spec:** [`specs/resume-tracker-shadcn.spec.md`](../specs/resume-tracker-shadcn.spec.md)  
-Full context: [`plans/resume-tracker-shadcn.plan.md`](resume-tracker-shadcn.plan.md)
+**Spec:** [`specs/3-resume-tracker-shadcn.spec.md`](../specs/3-resume-tracker-shadcn.spec.md)  
+Full context: [`plans/3-resume-tracker-shadcn.plan.md`](3-resume-tracker-shadcn.plan.md)
 
 **Branch:** `feat/rts-2-fields-layout` (base: `main` after phase 1 merge)  
 **Spec tasks:** T4–T6  

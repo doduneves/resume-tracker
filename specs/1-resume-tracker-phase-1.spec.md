@@ -1,8 +1,8 @@
 # Resume Tracker — Phase 1 (Tracker CRUD)
 
 **Status:** Complete  
-**Spec:** `specs/resume-tracker-phase-1.spec.md`  
-**Plan:** `plans/resume-tracker-phase-1.plan.md`  
+**Spec:** `specs/1-resume-tracker-phase-1.spec.md`  
+**Plan:** `plans/1-resume-tracker-phase-1.plan.md`  
 **Branch:** `phase/1-tracker` (merged or ready to merge)
 
 ## Why

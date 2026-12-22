@@ -20,8 +20,8 @@ isProject: false
 # Resume Tracker — Capture (Phase 3)
 
 **Status:** On hold — implement after tracker improvements (Phase 2)  
-**Spec:** [`specs/resume-tracker-capture.spec.md`](../specs/resume-tracker-capture.spec.md)  
-Full context: [`plans/resume-tracker.plan.md`](resume-tracker.plan.md)
+**Spec:** [`specs/deprecated/resume-tracker-capture.spec.md`](../../specs/deprecated/resume-tracker-capture.spec.md)  
+Full context: [`plans/resume-tracker.plan.md`](../resume-tracker.plan.md)
 
 **Branch:** `phase/2-capture` (base: `main` after improvements merge)  
 **Spec tasks:** T1–T4 (capture spec)  

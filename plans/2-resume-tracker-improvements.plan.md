@@ -32,12 +32,12 @@ isProject: true
 
 ## Source
 
-- Spec: `specs/resume-tracker-improvements.spec.md`
-- Master plan: `plans/resume-tracker-improvements.plan.md` (this file)
-- Phase plans: `plans/resume-tracker-improvements-phase-1.plan.md`, `plans/resume-tracker-improvements-phase-2.plan.md`, `plans/resume-tracker-improvements-phase-3.plan.md`
-- Depends on: `specs/resume-tracker-phase-1.spec.md` (complete)
+- Spec: `specs/2-resume-tracker-improvements.spec.md`
+- Master plan: `plans/2-resume-tracker-improvements.plan.md` (this file)
+- Phase plans: `plans/2-resume-tracker-improvements-phase-1.plan.md`, `plans/2-resume-tracker-improvements-phase-2.plan.md`, `plans/2-resume-tracker-improvements-phase-3.plan.md`
+- Depends on: `specs/1-resume-tracker-phase-1.spec.md` (complete)
 - Product plan (index): `plans/resume-tracker.plan.md`
-- Capture (after this): `specs/resume-tracker-capture.spec.md`
+- Capture (after this): `specs/deprecated/resume-tracker-capture.spec.md`
 
 ## Goal
 
@@ -47,10 +47,10 @@ Upgrade the Phase 1 tracker to schema v2 with per-row stages, a status timeline,
 
 | File | Use when |
 |---|---|
-| `plans/resume-tracker-improvements.plan.md` | Full overview; all phases; track overall progress |
-| `plans/resume-tracker-improvements-phase-1.plan.md` | Build or review **Phase 1 only** on its branch |
-| `plans/resume-tracker-improvements-phase-2.plan.md` | Build or review **Phase 2 only** on its branch |
-| `plans/resume-tracker-improvements-phase-3.plan.md` | Build or review **Phase 3 only** on its branch |
+| `plans/2-resume-tracker-improvements.plan.md` | Full overview; all phases; track overall progress |
+| `plans/2-resume-tracker-improvements-phase-1.plan.md` | Build or review **Phase 1 only** on its branch |
+| `plans/2-resume-tracker-improvements-phase-2.plan.md` | Build or review **Phase 2 only** on its branch |
+| `plans/2-resume-tracker-improvements-phase-3.plan.md` | Build or review **Phase 3 only** on its branch |
 
 Per-phase files have their own YAML `todos` (that phase's tasks only). Todos are **checkboxes**, not radio buttons — to work on a single phase, open that phase's `.plan.md` in Plan Mode.
 
@@ -60,9 +60,9 @@ Each implementation phase maps to its own git branch. Phases **stack**; **merge 
 
 | Phase | Branch | Base branch | Spec tasks | Plan file |
 |---|---|---|---|---|
-| 1 — Schema v2 and service | `phase/1-schema-v2` | `main` | T1–T2 | `plans/resume-tracker-improvements-phase-1.plan.md` (**pushed, not merged**) |
-| 2 — Table UX | `phase/2-table-ux` | `phase/1-schema-v2` | T3–T5 | `plans/resume-tracker-improvements-phase-2.plan.md` |
-| 3 — Drawer and polish | `phase/3-drawer-polish` | `phase/2-table-ux` | T6–T7 | `plans/resume-tracker-improvements-phase-3.plan.md` |
+| 1 — Schema v2 and service | `phase/1-schema-v2` | `main` | T1–T2 | `plans/2-resume-tracker-improvements-phase-1.plan.md` (**pushed, not merged**) |
+| 2 — Table UX | `phase/2-table-ux` | `phase/1-schema-v2` | T3–T5 | `plans/2-resume-tracker-improvements-phase-2.plan.md` |
+| 3 — Drawer and polish | `phase/3-drawer-polish` | `phase/2-table-ux` | T6–T7 | `plans/2-resume-tracker-improvements-phase-3.plan.md` |
 
 Final merge: `phase/3-drawer-polish` → `main` (contains Phase 1–3).
 
@@ -75,8 +75,8 @@ Final merge: `phase/3-drawer-polish` → `main` (contains Phase 1–3).
 
 ## Prerequisites
 
-- [x] Spec exists at `specs/resume-tracker-improvements.spec.md`
-- [x] Phase 1 tracker is complete (`specs/resume-tracker-phase-1.spec.md`)
+- [x] Spec exists at `specs/2-resume-tracker-improvements.spec.md`
+- [x] Phase 1 tracker is complete (`specs/1-resume-tracker-phase-1.spec.md`)
 - [ ] Node.js 20+ for Vite/TypeScript in `extension/`
 - [ ] Chrome available to load unpacked from `extension/dist`
 - [ ] At least one profile with existing schema v1 IndexedDB data for migration checks (or seed v1 records before upgrading)
@@ -121,7 +121,7 @@ v1 → v2 record rules (from spec):
 
 **Branch:** `phase/1-schema-v2`  
 **Spec tasks:** T1, T2  
-**Plan file:** `plans/resume-tracker-improvements-phase-1.plan.md`  
+**Plan file:** `plans/2-resume-tracker-improvements-phase-1.plan.md`  
 **Shippable:** Yes — data and service contract are correct; table UX is still Phase 1-like (type-compat only)
 
 **Phase boundary:**
@@ -217,7 +217,7 @@ cd extension && npm test && npm run build
 
 **Branch:** `phase/2-table-ux`  
 **Spec tasks:** T3, T4, T5  
-**Plan file:** `plans/resume-tracker-improvements-phase-2.plan.md`  
+**Plan file:** `plans/2-resume-tracker-improvements-phase-2.plan.md`  
 **Shippable:** No — Stack, Contact, Rating, Match Level, and notes stay in leftover table columns until Phase 3 T6. Do not merge this branch to `main`; stack Phase 3 on it.
 
 **Phase boundary:**
@@ -335,7 +335,7 @@ If UI tests do not exist, add the minimum service/repository tests for T3 before
 
 **Branch:** `phase/3-drawer-polish`  
 **Spec tasks:** T6, T7  
-**Plan file:** `plans/resume-tracker-improvements-phase-3.plan.md`  
+**Plan file:** `plans/2-resume-tracker-improvements-phase-3.plan.md`  
 **Shippable:** Yes — tracker UX v2 is complete; capture remains out of scope
 
 **Phase boundary:**
@@ -444,7 +444,7 @@ Migration ordering: run v1 → v2 only in Phase 1 T1; later phases must not bump
 - Do not remove drawer-only columns in T4; T6 owns that move so users never lose stack/contact/notes on `main` between Phase 2 and Phase 3.
 - All status changes and timeline appends go through Service (including rejection), not only UI handlers.
 - Keep terminal label **Offer**; do not rename to Accepted.
-- Capture (`specs/resume-tracker-capture.spec.md`) is blocked until this work merges; do not add content scripts here.
+- Capture (`specs/deprecated/resume-tracker-capture.spec.md`) is blocked until this work merges; do not add content scripts here.
 - Cursor Plan Mode YAML corruption: validate frontmatter after edits; keep todo `id` values stable; update `status` in both master and phase plan files when a task completes.
 
 ## Progress
@@ -453,6 +453,6 @@ Track via YAML frontmatter `todos[].status` (source of truth for Plan Mode). Sum
 
 | Phase | Plan file | Tasks | Done |
 |---|---|---|---|
-| 1 — Schema v2 and service | `plans/resume-tracker-improvements-phase-1.plan.md` | T1–T2 | 0 / 2 |
-| 2 — Table UX | `plans/resume-tracker-improvements-phase-2.plan.md` | T3–T5 | 0 / 3 |
-| 3 — Drawer and polish | `plans/resume-tracker-improvements-phase-3.plan.md` | T6–T7 | 0 / 2 |
+| 1 — Schema v2 and service | `plans/2-resume-tracker-improvements-phase-1.plan.md` | T1–T2 | 0 / 2 |
+| 2 — Table UX | `plans/2-resume-tracker-improvements-phase-2.plan.md` | T3–T5 | 0 / 3 |
+| 3 — Drawer and polish | `plans/2-resume-tracker-improvements-phase-3.plan.md` | T6–T7 | 0 / 2 |

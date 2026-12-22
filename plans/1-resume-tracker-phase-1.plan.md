@@ -20,7 +20,7 @@ isProject: false
 # Resume Tracker — Phase 1
 
 **Status:** Complete  
-**Spec:** [`specs/resume-tracker-phase-1.spec.md`](../specs/resume-tracker-phase-1.spec.md)  
+**Spec:** [`specs/1-resume-tracker-phase-1.spec.md`](../specs/1-resume-tracker-phase-1.spec.md)  
 Full context: [`plans/resume-tracker.plan.md`](resume-tracker.plan.md)
 
 **Branch:** `phase/1-tracker` (base: `main`)  

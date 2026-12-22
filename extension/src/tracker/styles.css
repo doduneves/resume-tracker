@@ -220,8 +220,70 @@ textarea {
 
 .layout {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   min-height: 100vh;
+}
+
+.side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 3.5rem;
+  min-height: 100vh;
+  padding: 0.75rem 0.4rem;
+  background: #fff;
+  border-right: 1px solid #d8dee8;
+  position: sticky;
+  top: 0;
+  align-self: stretch;
+}
+
+.side-menu.is-expanded {
+  width: 13rem;
+}
+
+.side-menu-item {
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  color: #1a1f2b;
+}
+
+.side-menu:not(.is-expanded) .side-menu-item {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.side-menu-item[aria-current="page"] {
+  background: #eef3ff;
+  color: #1f4ed8;
+}
+
+.side-menu-item.is-disabled,
+.side-menu-item[aria-disabled="true"] {
+  color: #9aa3b2;
+  cursor: not-allowed;
+}
+
+.side-menu-item.is-disabled:hover,
+.side-menu-item[aria-disabled="true"]:hover {
+  background: transparent;
+  color: #9aa3b2;
+}
+
+.side-menu-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-menu-expand {
+  margin-top: auto;
+}
+
+.side-menu-expand-label {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
 }
 
 .drawer-header h2 {

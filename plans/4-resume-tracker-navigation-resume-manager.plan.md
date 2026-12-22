@@ -7,7 +7,7 @@ todos:
     status: pending
   - id: "8d5f3b02-4c69-4e27-a081-2b9d6f3e5c74"
     content: "[Phase 2] T2: Left navigation menu"
-    status: pending
+    status: completed
   - id: "9e6a4c13-5d70-4f38-b192-3c0e7a4f6d85"
     content: "[Phase 3] T3: Resume storage and text extraction"
     status: pending
@@ -212,7 +212,7 @@ Step-by-step checks on the phase branch before merge:
 
 | Todo ID | Spec task | Status |
 |---|---|---|
-| `8d5f3b02-4c69-4e27-a081-2b9d6f3e5c74` | T2 | pending |
+| `8d5f3b02-4c69-4e27-a081-2b9d6f3e5c74` | T2 | completed |
 
 ### Execution order
 
@@ -410,5 +410,5 @@ Track via YAML frontmatter `todos[].status` (source of truth for Plan Mode). Sum
 | Phase | Plan file | Tasks | Done |
 |---|---|---|---|
 | 1 — Right details Drawer | `plans/4-resume-tracker-navigation-resume-manager-phase-1.plan.md` | T1 | 0 / 1 |
-| 2 — Left navigation menu | `plans/4-resume-tracker-navigation-resume-manager-phase-2.plan.md` | T2 | 0 / 1 |
+| 2 — Left navigation menu | `plans/4-resume-tracker-navigation-resume-manager-phase-2.plan.md` | T2 | 1 / 1 |
 | 3 — Resume manager and select | `plans/4-resume-tracker-navigation-resume-manager-phase-3.plan.md` | T3–T5 | 0 / 3 |

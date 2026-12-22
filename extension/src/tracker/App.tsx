@@ -4,6 +4,7 @@ import { AddApplicationRow } from "./components/AddApplicationRow";
 import { ApplicationsTable } from "./components/ApplicationsTable";
 import { DetailDrawer } from "./components/DetailDrawer";
 import { RejectionDialog } from "./components/RejectionDialog";
+import { SideMenu, type TrackerSection } from "./components/SideMenu";
 import { useApplications } from "./hooks/useApplications";
 
 export function App() {
@@ -21,6 +22,7 @@ export function App() {
     sortDirection,
     sortBy,
   } = useApplications();
+  const [section, setSection] = useState<TrackerSection>("tracker");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [rejectingId, setRejectingId] = useState<string | null>(null);
   const [drawerApplication, setDrawerApplication] =
@@ -40,38 +42,57 @@ export function App() {
     }
   }, [selected]);
 
+  function changeSection(next: TrackerSection) {
+    setSection(next);
+    if (next !== "tracker") {
+      setSelectedId(null);
+      setRejectingId(null);
+    }
+  }
+
   return (
     <div className="layout">
-      <main className="page">
-        <header className="header">
-          <div>
-            <h1>Resume Tracker</h1>
-            <p className="muted">
-              Applications are stored locally in this extension.
+      <SideMenu section={section} onSectionChange={changeSection} />
+      {section === "tracker" ? (
+        <main className="page">
+          <header className="header">
+            <div>
+              <h1>Resume Tracker</h1>
+              <p className="muted">
+                Applications are stored locally in this extension.
+              </p>
+            </div>
+            <AddApplicationRow onAdd={add} />
+          </header>
+          {error ? (
+            <p className="error" role="alert">
+              {error}
             </p>
-          </div>
-          <AddApplicationRow onAdd={add} />
-        </header>
-        {error ? (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        ) : null}
-        <ApplicationsTable
-          applications={applications}
-          loading={loading}
-          selectedId={selectedId}
-          remove={remove}
-          update={update}
-          updateStatus={updateStatus}
-          onOpenDetails={setSelectedId}
-          onRejectRequest={setRejectingId}
-          sortField={sortField}
-          sortDirection={sortDirection}
-          sortBy={sortBy}
-        />
-      </main>
-      {drawerApplication ? (
+          ) : null}
+          <ApplicationsTable
+            applications={applications}
+            loading={loading}
+            selectedId={selectedId}
+            remove={remove}
+            update={update}
+            updateStatus={updateStatus}
+            onOpenDetails={setSelectedId}
+            onRejectRequest={setRejectingId}
+            sortField={sortField}
+            sortDirection={sortDirection}
+            sortBy={sortBy}
+          />
+        </main>
+      ) : (
+        <main className="page">
+          <header className="header">
+            <div>
+              <h1>Resume manager</h1>
+            </div>
+          </header>
+        </main>
+      )}
+      {section === "tracker" && drawerApplication ? (
         <DetailDrawer
           application={selected ?? drawerApplication}
           open={Boolean(selected)}

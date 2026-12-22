@@ -1,5 +1,5 @@
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PlusIcon } from "./icons";
 
 type AddApplicationRowProps = {
   onAdd: () => Promise<void> | void;
@@ -8,7 +8,7 @@ type AddApplicationRowProps = {
 export function AddApplicationRow({ onAdd }: AddApplicationRowProps) {
   return (
     <Button type="button" onClick={() => void onAdd()}>
-      <PlusIcon />
+      <Plus aria-hidden="true" />
       Add row
     </Button>
   );

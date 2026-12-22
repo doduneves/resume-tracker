@@ -1,4 +1,5 @@
 import { useState, type FocusEvent, type KeyboardEvent } from "react";
+import { X } from "lucide-react";
 
 type ChipListProps = {
   values: string[];
@@ -58,7 +59,7 @@ export function ChipList({
             aria-label={`Remove ${value}`}
             onClick={() => onChange(values.filter((item) => item !== value))}
           >
-            ×
+            <X aria-hidden="true" className="size-3" />
           </button>
         </span>
       ))}

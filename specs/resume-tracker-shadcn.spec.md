@@ -10,7 +10,7 @@ The tracker is styled with hand-written element rules in `extension/src/tracker/
 
 ## What
 
-Add Tailwind and shadcn (Radix primitives) to the extension, theme them to the current light palette, and move tracker chrome onto those primitives: buttons, the rejection dialog, text controls, chips, and the table/drawer layout. Done when the tracker still behaves as it does today and the obsolete element-level rules are gone. The popup and any future content-script UI stay on their own CSS.
+Add Tailwind and shadcn (Radix primitives) to the extension, theme them to the current light palette, and move tracker chrome onto those primitives: buttons, the rejection dialog, text controls, chips, and the table/drawer layout. In phase 2, render every tracker icon with `lucide-react`. Done when the tracker still behaves as it does today, the obsolete element-level rules are gone, and the custom icon SVGs and text glyphs are gone. The popup and any future content-script UI stay on their own CSS.
 
 ## Context
 
@@ -22,8 +22,10 @@ Add Tailwind and shadcn (Radix primitives) to the extension, theme them to the c
 - `extension/src/tracker/main.tsx` — tracker entry; imports `styles.css`
 - `extension/src/tracker/styles.css` — element resets and layout (buttons, inputs, table, drawer, modal, chips)
 - `extension/src/tracker/App.tsx` — page shell, drawer column, error alert
-- `extension/src/tracker/components/AddApplicationRow.tsx` — primary “Add row” button (keeps `PlusIcon`)
-- `extension/src/tracker/components/ApplicationsTable.tsx` — sort headers, icon actions, row color classes
+- `extension/src/tracker/components/AddApplicationRow.tsx` — primary “Add row” button (custom `PlusIcon` until phase 2)
+- `extension/src/tracker/components/ApplicationsTable.tsx` — sort headers with `▲` / `▼`, icon actions, row color classes
+- `extension/src/tracker/components/icons.tsx` — custom `PlusIcon`, `DetailsIcon`, and `DeleteIcon` SVGs
+- `extension/src/tracker/components/ChipList.tsx` — chip row plus add input; remove control shows `×`
 - `extension/src/tracker/components/RejectionDialog.tsx` — hand-rolled modal
 - `extension/src/tracker/components/RejectionDialog.test.tsx` — queries `button` / `textarea` inside the render container
 - `extension/src/tracker/components/InlineTextCell.tsx` — blur/keyboard save; control only may change
@@ -74,7 +76,10 @@ Add Tailwind and shadcn (Radix primitives) to the extension, theme them to the c
 - Keep the detail drawer as a left flex column (`layout` / `layout-with-drawer`). Do not switch it to shadcn `Sheet`
 - Do not replace `JobTitleCombobox` with the shadcn Combobox. Keyboard, highlight, and “remember title” stay
 - `InlineTextCell` and `ChipList` keep their save/add behavior. shadcn `Input`, `Textarea`, `Label`, and `Badge` are the visuals
-- Keep `icons.tsx` for add, details, and delete. A shadcn `Dialog` may pull `lucide-react` for its own close icon; do not rewrite `icons.tsx` onto Lucide
+- Phase 1 keeps `icons.tsx` for add, details, and delete. The shadcn `Dialog` already uses `lucide-react` `XIcon` for its close button
+- Phase 2 replaces every tracker icon with `lucide-react`, including the custom SVGs in `icons.tsx`, the sort glyphs `▲` and `▼`, and the chip-remove glyph `×`. Delete `icons.tsx` once nothing imports it. The rejection dialog keeps its Lucide close icon
+- The timeline separator `—` is punctuation between the date and the entry text. Leave it as text
+- The popup has no icons. Do not add icons there
 - Add the `@/` alias in `extension/tsconfig.json` and `extension/vite.config.ts`. Existing relative imports may stay
 - Import the generated CSS from `extension/src/tracker/main.tsx` only
 - Global `button` / `input` / `textarea` rules in `styles.css` fight Tailwind. Each task deletes only the rules its components replace. Until then, `styles.css` loads after the Tailwind entry so the current page does not regress
@@ -86,7 +91,8 @@ Add Tailwind and shadcn (Radix primitives) to the extension, theme them to the c
 
 - Preserve tracker behavior: add row, inline edit (Tab/Enter/blur), sort, drawer, stages, timeline, notes, rejection (optional reason), row colors, job-title combobox
 - Keep test hooks: `tr.row-applied`, `tr.row-in-progress`, `tr.row-rejected`, `.timeline-item`, `.timeline-rejection_reason`, and existing `aria-label`s
-- Keep the add-row button’s SVG (`AddApplicationRow.test.tsx` expects an `svg` inside the button)
+- Keep the add-row button’s SVG (`AddApplicationRow.test.tsx` expects an `svg` inside the button). The Lucide `Plus` icon still renders an `svg`
+- Keep existing accessible names on icon controls: “Open details”, “Delete”, and `Remove ${value}` on chip removal. Decorative Lucide icons stay `aria-hidden`
 - Coordinate Escape: while the rejection dialog is open, the drawer must stay open
 - Theme primary to `#1f4ed8` before any visible component swap
 - `npm test` and `npm run build` in `extension/` pass after every task
@@ -161,9 +167,34 @@ Add Tailwind and shadcn (Radix primitives) to the extension, theme them to the c
 
 **Verify:** `cd extension && npm test && npm run build`. Manual: empty state, error still readable, row tints (rejected / applied / in progress), selected row, drawer layout beside the table, timeline readable. Popup still opens the tracker.
 
+### T6: Lucide icons
+
+**Phase:** 2
+
+**Layers:** UI (~)
+
+**Do:** Replace every tracker icon with an icon from `lucide-react`:
+
+| Current icon | Where | Lucide icon |
+|---|---|---|
+| `PlusIcon` from `icons.tsx` | “Add row” | `Plus` |
+| `DetailsIcon` from `icons.tsx` | row action “Open details” | `ExternalLink` |
+| `DeleteIcon` from `icons.tsx` | row action “Delete” | `Trash2` |
+| `▲` | sorted column, ascending | `ArrowUp` |
+| `▼` | sorted column, descending | `ArrowDown` |
+| `×` | chip remove | `X` |
+| `XIcon` | rejection dialog close button | keep `XIcon` |
+
+Keep the “Add row” label. Keep `aria-label="Open details"`, `aria-label="Delete"`, and `aria-label={`Remove ${value}`}`. Keep sort behavior and `aria-sort`. Mark the new icons `aria-hidden` when the control already has an accessible name. Show a sort icon only on the active sorted column, as today. Keep chip-remove click behavior and `tabIndex={-1}`. Delete `extension/src/tracker/components/icons.tsx` after its imports are gone. Delete `.sort-indicator` if no element uses it. Leave the timeline separator `—` as text. Do not add icons to the popup.
+
+**Files:** `extension/src/tracker/components/AddApplicationRow.tsx`, `extension/src/tracker/components/ApplicationsTable.tsx`, `extension/src/tracker/components/ChipList.tsx`, `extension/src/tracker/components/icons.tsx`, `extension/src/tracker/styles.css`, `extension/src/tracker/components/AddApplicationRow.test.tsx`
+
+**Verify:** `cd extension && npm test && npm run build`. Manual: “Add row” shows a Lucide plus and its label; details and delete show Lucide icons and still open the drawer and delete after confirmation; sorting shows a Lucide up or down arrow on the active column; removing a chip uses a Lucide X; the rejection dialog close button still shows its Lucide X. No custom icon from `icons.tsx` remains.
+
 ## Done
 
 - [ ] Tracker uses shadcn `Button`, `Dialog`, `Input`, `Textarea`, `Label`, and `Badge` where T2–T4 say so
+- [x] Every tracker icon comes from `lucide-react`, and `extension/src/tracker/components/icons.tsx` is removed
 - [ ] `styles.css` no longer restyles `button`, `input`, `select`, or `textarea` globally
 - [ ] Drawer is still a left column; job-title combobox behavior unchanged
 - [ ] Popup and its stylesheet unchanged

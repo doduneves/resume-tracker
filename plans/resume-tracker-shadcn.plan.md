@@ -17,6 +17,9 @@ todos:
   - id: "d5e07b84-3c19-4a82-9f64-7b2e1a8d0c36"
     content: "[Phase 2] T5: Table, drawer, and leftover CSS"
     status: pending
+  - id: "e6a41c90-7d52-4b83-9f16-3c8a5e2d7b04"
+    content: "[Phase 2] T6: Lucide icons"
+    status: completed
 isProject: true
 ---
 
@@ -59,7 +62,7 @@ The category-prefix are feat/, fix/, hotfix/, release/ and chore/
 | Phase | Branch | Base branch | Spec tasks | Plan file |
 |---|---|---|---|---|
 | 1 — Buttons and dialog | `feat/rts-1-buttons-dialog` | `main` | T1–T3 | `plans/resume-tracker-shadcn-phase-1.plan.md` |
-| 2 — Fields and layout | `feat/rts-2-fields-layout` | `main` (after phase 1 merge) | T4–T5 | `plans/resume-tracker-shadcn-phase-2.plan.md` |
+| 2 — Fields and layout | `feat/rts-2-fields-layout` | `main` (after phase 1 merge) | T4–T6 | `plans/resume-tracker-shadcn-phase-2.plan.md` |
 
 **Phase independence rules:**
 
@@ -207,17 +210,17 @@ Step-by-step checks on the phase branch before merge. Load the extension as in `
 
 ## Phase 2 — Fields and layout
 
-**Outcome:** Inline fields and chips use shadcn visuals without changing save behavior. Table, empty state, error, and the drawer column use Tailwind. Global `button` / `input` / `select` / `textarea` rules are gone. The drawer is still a left column. The popup is unchanged.
+**Outcome:** Inline fields and chips use shadcn visuals without changing save behavior. Table, empty state, error, and the drawer column use Tailwind. Every tracker icon comes from `lucide-react`. Global `button` / `input` / `select` / `textarea` rules are gone. The drawer is still a left column. The popup is unchanged.
 
 **Branch:** `feat/rts-2-fields-layout`  
-**Spec tasks:** T4, T5  
+**Spec tasks:** T4, T5, T6  
 **Plan file:** `plans/resume-tracker-shadcn-phase-2.plan.md`  
 **Shippable:** Yes — this finishes the spec. Stop here.
 
 **Phase boundary:**
 
 - **Layers touched:** UI primitives (+), UI (~)
-- **Files owned by this phase:** `extension/src/components/ui/input.tsx`, `badge.tsx`, `InlineTextCell.tsx`, `ChipList.tsx` (badge visuals; keep the phase 1 chip-remove control), `DetailDrawer.tsx`, `JobTitleCombobox.tsx` (restyle only if a deleted rule would leave it unstyled), `ApplicationsTable.tsx` (table chrome; keep phase 1 buttons and `tr.row-*` classes), `TimelineList.tsx` (keep `.timeline-item` and `.timeline-rejection_reason`), `App.tsx`, `extension/src/tracker/styles.css`, `extension/src/tracker/main.tsx` (drop the `styles.css` import only if the file is empty)
+- **Files owned by this phase:** `extension/src/components/ui/input.tsx`, `badge.tsx`, `InlineTextCell.tsx`, `ChipList.tsx` (badge visuals and Lucide chip-remove icon), `DetailDrawer.tsx`, `JobTitleCombobox.tsx` (restyle only if a deleted rule would leave it unstyled), `AddApplicationRow.tsx` (Lucide plus icon; keep the “Add row” label), `ApplicationsTable.tsx` (table chrome and Lucide icons; keep phase 1 buttons and `tr.row-*` classes), `extension/src/tracker/components/icons.tsx` (delete), `TimelineList.tsx` (keep `.timeline-item`, `.timeline-rejection_reason`, and the `—` separator), `App.tsx`, `extension/src/tracker/styles.css`, `extension/src/tracker/main.tsx` (drop the `styles.css` import only if the file is empty)
 - **Contract for later phases:** None. Capture content scripts and the popup stay off this kit. Do not add `Sheet` or replace the combobox.
 
 **Migration (this phase):** Not required
@@ -228,6 +231,7 @@ Step-by-step checks on the phase branch before merge. Load the extension as in `
 |---|---|---|
 | `c1d94e73-5a28-4f6b-b837-2e0a6d4c8b59` | T4 | pending |
 | `d5e07b84-3c19-4a82-9f64-7b2e1a8d0c36` | T5 | pending |
+| `e6a41c90-7d52-4b83-9f16-3c8a5e2d7b04` | T6 | completed |
 
 Update `status` in YAML frontmatter (`pending` | `in-progress` | `completed` | `error`) as work progresses. Cursor Plan Mode reads frontmatter, not markdown checkboxes below.
 
@@ -269,6 +273,29 @@ Update `status` in YAML frontmatter (`pending` | `in-progress` | `completed` | `
 
 **Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/resume-tracker-shadcn-phase-2.plan.md`; [ ] safe to commit on `feat/rts-2-fields-layout`
 
+#### Session: T6 — Lucide icons
+
+**Todo id:** `e6a41c90-7d52-4b83-9f16-3c8a5e2d7b04`  
+**Spec ref:** T6  
+**Layers:** UI (~)  
+**Depends on:** T3 (phase 1 merged)  
+**Focus:**
+
+- Replace every tracker icon with `lucide-react`
+- “Add row”: `PlusIcon` → `Plus`, and keep the “Add row” label
+- “Open details”: `DetailsIcon` → `ExternalLink`
+- “Delete”: `DeleteIcon` → `Trash2`
+- Active sort column: `▲` → `ArrowUp`, `▼` → `ArrowDown`
+- Chip remove: `×` → `X`
+- Keep the rejection dialog close icon, Lucide `XIcon`
+- Keep accessible names, `aria-sort`, sort behavior, and chip-remove behavior. Decorative icons are `aria-hidden`
+- Delete `extension/src/tracker/components/icons.tsx` when nothing imports it, and delete unused `.sort-indicator`
+- Leave the timeline separator `—` as text. Do not add icons to the popup
+
+**Verify (from spec):** `cd extension && npm test && npm run build`. Manual: add row, details, delete, sort direction, chip removal, and the dialog close button all show Lucide icons.
+
+**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/resume-tracker-shadcn-phase-2.plan.md`; [ ] safe to commit on `feat/rts-2-fields-layout`
+
 ### Automated tests
 
 Commands to run before opening a PR for this phase:
@@ -282,6 +309,8 @@ cd extension && npm test && npm run build
 - [ ] `InlineTextCell.test.tsx`, `StagesCell.test.tsx`, and `JobTitleCombobox.test.tsx` still pass without behavior changes
 - [ ] `ApplicationsTable.test.tsx` still finds `tr.row-applied`, `tr.row-in-progress`, and `tr.row-rejected`
 - [ ] `TimelineList.test.tsx` still finds `.timeline-item` and `.timeline-rejection_reason`
+- [ ] `AddApplicationRow.test.tsx` still finds an `svg` inside the add button and the “Add row” label
+- [ ] `ApplicationsTable.test.tsx` still finds `button[aria-label="Open details"]` and `button[aria-label="Delete"]`
 
 ### Manual tests
 
@@ -295,12 +324,15 @@ Step-by-step checks on the phase branch before merge. Load the extension as in `
 6. Empty tracker shows the empty state. Force the error path if practical and confirm the message is readable.
 7. Timeline entries, including a rejection reason, are readable.
 8. Popup still opens the tracker and its own stylesheet is unchanged.
+9. “Add row” shows the Lucide plus icon beside “Add row”. Details and delete show Lucide icons and keep their actions.
+10. Sort an ascending column and a descending column. The active header shows the Lucide up or down arrow.
+11. Remove a stage chip with the Lucide X. Open the rejection dialog and confirm its close button still shows the Lucide X.
 
 **Regression scope for this phase:** Phase 1 behavior must still pass (run Phase 1 manual tests).
 
 ### Phase milestone
 
-- [ ] All spec tasks for this phase complete (T4–T5)
+- [ ] All spec tasks for this phase complete (T4–T6)
 - [ ] All phase todos in YAML frontmatter are `completed`
 - [ ] Migration for this phase verified (if **Migration (this phase)** is Required)
 - [ ] Feature flag behavior verified (if **Use feature flag** is Yes and this phase is gated)
@@ -319,6 +351,7 @@ Step-by-step checks on the phase branch before merge. Load the extension as in `
 | T3 | T2 | Dialog actions use `Button`. Global `button` rules must already be gone or scoped |
 | Phase 2 | Phase 1 merge | Uses `@/`, theme variables, `Button`, `Textarea`, `Label`, and the chip-remove class from phase 1 |
 | T5 | T4 | Layout cleanup deletes input rules only after fields have moved off them |
+| T6 | Phase 1 merge | Replaces the custom icons that phase 1 kept on the buttons, plus the sort and chip-remove glyphs |
 
 ## Risks and notes
 
@@ -338,4 +371,4 @@ Track via YAML frontmatter `todos[].status` (source of truth for Plan Mode). Sum
 | Phase | Plan file | Tasks | Done |
 |---|---|---|---|
 | 1 — Buttons and dialog | `plans/resume-tracker-shadcn-phase-1.plan.md` | T1–T3 | 3 / 3 |
-| 2 — Fields and layout | `plans/resume-tracker-shadcn-phase-2.plan.md` | T4–T5 | 0 / 2 |
+| 2 — Fields and layout | `plans/resume-tracker-shadcn-phase-2.plan.md` | T4–T6 | 1 / 3 |

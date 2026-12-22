@@ -26,7 +26,7 @@ describe("AddApplicationRow", () => {
 
     const button = container.querySelector("button") as HTMLButtonElement;
     expect(button.textContent).toContain("Add row");
-    expect(button.querySelector("svg")).not.toBeNull();
+    expect(button.querySelector("svg.lucide-plus")).not.toBeNull();
 
     act(() => {
       button.click();

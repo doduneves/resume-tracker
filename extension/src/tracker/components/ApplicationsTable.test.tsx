@@ -39,13 +39,23 @@ describe("ApplicationsTable", () => {
       "Job URL",
       "Resume",
       "Next step",
-      "Last Updated▼",
+      "Last Updated",
       "Salary",
       "Actions",
     ]);
 
     const lastUpdated = container.querySelector('th[aria-sort="descending"]');
     expect(lastUpdated?.textContent).toContain("Last Updated");
+    expect(lastUpdated?.querySelector("svg.lucide-arrow-down")).not.toBeNull();
+    expect(
+      container.querySelector('button[aria-label="Open details"] svg.lucide-external-link'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('button[aria-label="Delete"] svg.lucide-trash-2'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('button[aria-label^="Remove "] svg.lucide-x'),
+    ).not.toBeNull();
 
     expect(container.querySelector("tr.row-applied")).not.toBeNull();
     expect(container.querySelector("tr.row-in-progress")).not.toBeNull();

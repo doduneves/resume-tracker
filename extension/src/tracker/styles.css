@@ -84,10 +84,6 @@ th {
   z-index: 1;
 }
 
-.sort-indicator {
-  font-size: 0.65rem;
-}
-
 tbody tr.row-rejected td {
   background: #fdecec;
 }
@@ -222,6 +218,8 @@ textarea {
 }
 
 .chip-remove {
+  display: inline-flex;
+  align-items: center;
   border: none;
   background: transparent;
   color: #5b6475;

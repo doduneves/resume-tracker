@@ -6,9 +6,9 @@ import { statusOptionsFor } from "../../domain/status";
 import { useVocabularyService } from "../hooks/VocabularyServiceContext";
 import { isoDateValue, rowStatusClass } from "../applicationView";
 import type { SortDirection, SortableField } from "../sortApplications";
+import { ArrowDown, ArrowUp, ExternalLink, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InlineTextCell } from "./InlineTextCell";
-import { DeleteIcon, DetailsIcon } from "./icons";
 import { JobTitleCombobox } from "./JobTitleCombobox";
 import { StagesCell } from "./StagesCell";
 
@@ -126,9 +126,11 @@ export function ApplicationsTable({
                 >
                   {column.label}
                   {sortField === column.key ? (
-                    <span className="sort-indicator" aria-hidden>
-                      {sortDirection === "asc" ? "▲" : "▼"}
-                    </span>
+                    sortDirection === "asc" ? (
+                      <ArrowUp aria-hidden="true" className="size-3" />
+                    ) : (
+                      <ArrowDown aria-hidden="true" className="size-3" />
+                    )
                   ) : null}
                 </button>
               </th>
@@ -167,7 +169,7 @@ export function ApplicationsTable({
                   aria-label="Open details"
                   onClick={() => onOpenDetails(row.id)}
                 >
-                  <DetailsIcon />
+                  <ExternalLink aria-hidden="true" />
                 </Button>
                 <Button
                   type="button"
@@ -181,7 +183,7 @@ export function ApplicationsTable({
                     }
                   }}
                 >
-                  <DeleteIcon />
+                  <Trash2 aria-hidden="true" />
                 </Button>
               </td>
             </tr>

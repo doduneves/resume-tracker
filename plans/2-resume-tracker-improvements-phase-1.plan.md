@@ -13,8 +13,8 @@ isProject: false
 
 # Resume Tracker Improvements — Phase 1
 
-**Spec:** [`specs/resume-tracker-improvements.spec.md`](../specs/resume-tracker-improvements.spec.md)  
-Full context: [`plans/resume-tracker-improvements.plan.md`](resume-tracker-improvements.plan.md)
+**Spec:** [`specs/2-resume-tracker-improvements.spec.md`](../specs/2-resume-tracker-improvements.spec.md)  
+Full context: [`plans/2-resume-tracker-improvements.plan.md`](2-resume-tracker-improvements.plan.md)
 
 **Branch:** `phase/1-schema-v2` (base: `main`; **pushed, not merged** — merge to `main` after Phase 3)  
 **Spec tasks:** T1–T2  

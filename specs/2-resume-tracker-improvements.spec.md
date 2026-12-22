@@ -1,8 +1,8 @@
 # Resume Tracker — Improvements (Tracker UX v2)
 
 **Status:** Planned  
-**Depends on:** `specs/resume-tracker-phase-1.spec.md` (complete)  
-**Before:** `specs/resume-tracker-capture.spec.md` (Phase 3 capture)
+**Depends on:** `specs/1-resume-tracker-phase-1.spec.md` (complete)  
+**Before:** `specs/deprecated/resume-tracker-capture.spec.md` (Phase 3 capture)
 
 ## Why
 
@@ -49,7 +49,7 @@ Upgrade the React tracker: inline edit with soft styling, sortable columns (defa
 
 **Patterns to follow:**
 
-- Layering from `specs/resume-tracker-phase-1.spec.md`
+- Layering from `specs/1-resume-tracker-phase-1.spec.md`
 - English UI copy
 - Keep `ApplicationService` public methods stable for future capture: `create`, `update`, `delete`, `list` (extend, do not break callers)
 

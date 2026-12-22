@@ -1,8 +1,8 @@
 # Resume Tracker — Capture (Resume library + apply flow)
 
-**Status:** Planned — implement after tracker improvements (future spec)  
-**Depends on:** `specs/resume-tracker-phase-1.spec.md` (complete)  
-**Plan:** `plans/resume-tracker-phase-2.plan.md` (update when ready to build)  
+**Status:** Deprecated  
+**Depends on:** `specs/1-resume-tracker-phase-1.spec.md` (complete)  
+**Plan:** `plans/deprecated/resume-tracker-phase-2.plan.md` (update when ready to build)  
 **Branch:** `phase/2-capture` (base: `main` after Phase 1 + improvements)
 
 ## Why
@@ -33,7 +33,7 @@ Phase 1 codebase plus files to create or extend:
 
 **Architecture:**
 
-Same layers as Phase 1 (`specs/resume-tracker-phase-1.spec.md`). Capture adds **Extension runtime** (content scripts, messaging) and extends **Service**, **Repository**, **UI**.
+Same layers as Phase 1 (`specs/1-resume-tracker-phase-1.spec.md`). Capture adds **Extension runtime** (content scripts, messaging) and extends **Service**, **Repository**, **UI**.
 
 **Dependency rules:**
 

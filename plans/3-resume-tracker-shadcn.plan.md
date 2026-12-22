@@ -29,11 +29,11 @@ isProject: true
 
 ## Source
 
-- Spec: `specs/resume-tracker-shadcn.spec.md`
-- Master plan: `plans/resume-tracker-shadcn.plan.md` (this file)
-- Phase plans: `plans/resume-tracker-shadcn-phase-1.plan.md`, `plans/resume-tracker-shadcn-phase-2.plan.md`
-- Tracker behavior to preserve: `specs/resume-tracker-improvements.spec.md` (as implemented)
-- Capture stays off this UI kit: `specs/resume-tracker-capture.spec.md`
+- Spec: `specs/3-resume-tracker-shadcn.spec.md`
+- Master plan: `plans/3-resume-tracker-shadcn.plan.md` (this file)
+- Phase plans: `plans/3-resume-tracker-shadcn-phase-1.plan.md`, `plans/3-resume-tracker-shadcn-phase-2.plan.md`
+- Tracker behavior to preserve: `specs/2-resume-tracker-improvements.spec.md` (as implemented)
+- Capture stays off this UI kit: `specs/deprecated/resume-tracker-capture.spec.md`
 
 ## Goal
 
@@ -43,9 +43,9 @@ Move tracker chrome onto Tailwind and shadcn while keeping current behavior and 
 
 | File | Use when |
 |---|---|
-| `plans/resume-tracker-shadcn.plan.md` | Full overview; all phases; track overall progress |
-| `plans/resume-tracker-shadcn-phase-1.plan.md` | Build or review **Phase 1 only** on its branch |
-| `plans/resume-tracker-shadcn-phase-2.plan.md` | Build or review **Phase 2 only** on its branch |
+| `plans/3-resume-tracker-shadcn.plan.md` | Full overview; all phases; track overall progress |
+| `plans/3-resume-tracker-shadcn-phase-1.plan.md` | Build or review **Phase 1 only** on its branch |
+| `plans/3-resume-tracker-shadcn-phase-2.plan.md` | Build or review **Phase 2 only** on its branch |
 
 Per-phase files have their own YAML `todos` (that phase's tasks only). Todos are **checkboxes**, not radio buttons — to work on a single phase, open that phase's `.plan.md` in Plan Mode.
 
@@ -61,8 +61,8 @@ The category-prefix are feat/, fix/, hotfix/, release/ and chore/
 
 | Phase | Branch | Base branch | Spec tasks | Plan file |
 |---|---|---|---|---|
-| 1 — Buttons and dialog | `feat/rts-1-buttons-dialog` | `main` | T1–T3 | `plans/resume-tracker-shadcn-phase-1.plan.md` |
-| 2 — Fields and layout | `feat/rts-2-fields-layout` | `main` (after phase 1 merge) | T4–T6 | `plans/resume-tracker-shadcn-phase-2.plan.md` |
+| 1 — Buttons and dialog | `feat/rts-1-buttons-dialog` | `main` | T1–T3 | `plans/3-resume-tracker-shadcn-phase-1.plan.md` |
+| 2 — Fields and layout | `feat/rts-2-fields-layout` | `main` (after phase 1 merge) | T4–T6 | `plans/3-resume-tracker-shadcn-phase-2.plan.md` |
 
 **Phase independence rules:**
 
@@ -73,7 +73,7 @@ The category-prefix are feat/, fix/, hotfix/, release/ and chore/
 
 ## Prerequisites
 
-- [x] Spec exists at `specs/resume-tracker-shadcn.spec.md`
+- [x] Spec exists at `specs/3-resume-tracker-shadcn.spec.md`
 - [ ] Node.js available for Vite and TypeScript in `extension/`
 - [ ] Chrome available to load the unpacked extension (`extension/README.md`)
 - [ ] Current tracker UI is on `main` (inline edit, drawer, stages, timeline, combobox)
@@ -96,7 +96,7 @@ The category-prefix are feat/, fix/, hotfix/, release/ and chore/
 
 **Branch:** `feat/rts-1-buttons-dialog`  
 **Spec tasks:** T1, T2, T3  
-**Plan file:** `plans/resume-tracker-shadcn-phase-1.plan.md`  
+**Plan file:** `plans/3-resume-tracker-shadcn-phase-1.plan.md`  
 **Shippable:** Yes — the tracker is usable with the new buttons and dialog. Remaining controls still use `styles.css`, loaded after the Tailwind entry.
 
 **Phase boundary:**
@@ -134,7 +134,7 @@ Update `status` in YAML frontmatter (`pending` | `in-progress` | `completed` | `
 
 **Verify (from spec):** `cd extension && npm test && npm run build`. Manual: tracker layout unchanged. Popup unchanged.
 
-**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/resume-tracker-shadcn-phase-1.plan.md`; [ ] safe to commit on `feat/rts-1-buttons-dialog`
+**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/3-resume-tracker-shadcn-phase-1.plan.md`; [ ] safe to commit on `feat/rts-1-buttons-dialog`
 
 #### Session: T2 — Buttons
 
@@ -150,7 +150,7 @@ Update `status` in YAML frontmatter (`pending` | `in-progress` | `completed` | `
 
 **Verify (from spec):** `cd extension && npm test`. Manual: add row, open details, delete, sort a column, remove a stage chip.
 
-**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/resume-tracker-shadcn-phase-1.plan.md`; [ ] safe to commit on `feat/rts-1-buttons-dialog`
+**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/3-resume-tracker-shadcn-phase-1.plan.md`; [ ] safe to commit on `feat/rts-1-buttons-dialog`
 
 #### Session: T3 — Rejection dialog
 
@@ -167,7 +167,7 @@ Update `status` in YAML frontmatter (`pending` | `in-progress` | `completed` | `
 
 **Verify (from spec):** `cd extension && npm test`. Manual: cancel leaves status unchanged and the drawer open; confirm with a reason and with an empty reason; Escape closes the dialog only.
 
-**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/resume-tracker-shadcn-phase-1.plan.md`; [ ] safe to commit on `feat/rts-1-buttons-dialog`
+**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/3-resume-tracker-shadcn-phase-1.plan.md`; [ ] safe to commit on `feat/rts-1-buttons-dialog`
 
 ### Automated tests
 
@@ -214,7 +214,7 @@ Step-by-step checks on the phase branch before merge. Load the extension as in `
 
 **Branch:** `feat/rts-2-fields-layout`  
 **Spec tasks:** T4, T5, T6  
-**Plan file:** `plans/resume-tracker-shadcn-phase-2.plan.md`  
+**Plan file:** `plans/3-resume-tracker-shadcn-phase-2.plan.md`  
 **Shippable:** Yes — this finishes the spec. Stop here.
 
 **Phase boundary:**
@@ -253,7 +253,7 @@ Update `status` in YAML frontmatter (`pending` | `in-progress` | `completed` | `
 
 **Verify (from spec):** `cd extension && npm test`. Manual: Enter keeps focus, Tab moves on, blur saves; add and remove a stage; edit drawer stack, contact, and note; combobox still suggests and remembers.
 
-**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/resume-tracker-shadcn-phase-2.plan.md`; [ ] safe to commit on `feat/rts-2-fields-layout`
+**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/3-resume-tracker-shadcn-phase-2.plan.md`; [ ] safe to commit on `feat/rts-2-fields-layout`
 
 #### Session: T5 — Table, drawer, and leftover CSS
 
@@ -271,7 +271,7 @@ Update `status` in YAML frontmatter (`pending` | `in-progress` | `completed` | `
 
 **Verify (from spec):** `cd extension && npm test && npm run build`. Manual: empty state, readable error, row tints, selected row, drawer beside the table, readable timeline. Popup still opens the tracker.
 
-**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/resume-tracker-shadcn-phase-2.plan.md`; [ ] safe to commit on `feat/rts-2-fields-layout`
+**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/3-resume-tracker-shadcn-phase-2.plan.md`; [ ] safe to commit on `feat/rts-2-fields-layout`
 
 #### Session: T6 — Lucide icons
 
@@ -294,7 +294,7 @@ Update `status` in YAML frontmatter (`pending` | `in-progress` | `completed` | `
 
 **Verify (from spec):** `cd extension && npm test && npm run build`. Manual: add row, details, delete, sort direction, chip removal, and the dialog close button all show Lucide icons.
 
-**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/resume-tracker-shadcn-phase-2.plan.md`; [ ] safe to commit on `feat/rts-2-fields-layout`
+**Done when:** [ ] Verify passes; [ ] changes limited to phase boundary; [ ] todo status → `completed` in this file and `plans/3-resume-tracker-shadcn-phase-2.plan.md`; [ ] safe to commit on `feat/rts-2-fields-layout`
 
 ### Automated tests
 
@@ -370,5 +370,5 @@ Track via YAML frontmatter `todos[].status` (source of truth for Plan Mode). Sum
 
 | Phase | Plan file | Tasks | Done |
 |---|---|---|---|
-| 1 — Buttons and dialog | `plans/resume-tracker-shadcn-phase-1.plan.md` | T1–T3 | 3 / 3 |
-| 2 — Fields and layout | `plans/resume-tracker-shadcn-phase-2.plan.md` | T4–T6 | 1 / 3 |
+| 1 — Buttons and dialog | `plans/3-resume-tracker-shadcn-phase-1.plan.md` | T1–T3 | 3 / 3 |
+| 2 — Fields and layout | `plans/3-resume-tracker-shadcn-phase-2.plan.md` | T4–T6 | 1 / 3 |

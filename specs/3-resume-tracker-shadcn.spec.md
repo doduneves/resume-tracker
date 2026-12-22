@@ -1,8 +1,8 @@
 # Resume Tracker — shadcn tracker migration
 
 **Status:** Planned  
-**Depends on:** current tracker UI (`specs/resume-tracker-improvements.spec.md` behaviors as implemented)  
-**Does not gate:** `specs/resume-tracker-capture.spec.md`
+**Depends on:** current tracker UI (`specs/2-resume-tracker-improvements.spec.md` behaviors as implemented)  
+**Does not gate:** `specs/deprecated/resume-tracker-capture.spec.md`
 
 ## Why
 
@@ -61,9 +61,9 @@ Add Tailwind and shadcn (Radix primitives) to the extension, theme them to the c
 
 **Patterns to follow:**
 
-- Layering from `specs/resume-tracker-phase-1.spec.md`
+- Layering from `specs/1-resume-tracker-phase-1.spec.md`
 - English UI copy; do not change labels
-- Tracker behavior from `specs/resume-tracker-improvements.spec.md` (sort, drawer, stages, timeline, rejection, row colors, job-title combobox)
+- Tracker behavior from `specs/2-resume-tracker-improvements.spec.md` (sort, drawer, stages, timeline, rejection, row colors, job-title combobox)
 - Tests use Vitest + `react-dom/client` `createRoot` (see `RejectionDialog.test.tsx`). Do not add Testing Library
 - Install from the extension package (`extension/`), the only `package.json`
 

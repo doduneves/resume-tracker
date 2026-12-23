@@ -4,7 +4,7 @@ overview: "Add the collapsible left menu while details stay in the right Drawer.
 todos:
   - id: "8d5f3b02-4c69-4e27-a081-2b9d6f3e5c74"
     content: "T2: Left navigation menu"
-    status: pending
+    status: completed
 isProject: false
 ---
 

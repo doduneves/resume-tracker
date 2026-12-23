@@ -4,13 +4,13 @@ overview: "Store uploaded resume PDFs and offer them in the tracker Resume selec
 todos:
   - id: "9e6a4c13-5d70-4f38-b192-3c0e7a4f6d85"
     content: "T3: Resume storage and text extraction"
-    status: pending
+    status: completed
   - id: "a07b5d24-6e81-4049-82a3-4d1f8b5a7e96"
     content: "T4: Resume manager page"
-    status: pending
+    status: completed
   - id: "b18c6e35-7f92-415a-93b4-5e2a9c6b8f07"
     content: "T5: Resume select uses stored resumes"
-    status: pending
+    status: completed
 isProject: false
 ---
 

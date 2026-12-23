@@ -10,13 +10,13 @@ todos:
     status: completed
   - id: "9e6a4c13-5d70-4f38-b192-3c0e7a4f6d85"
     content: "[Phase 3] T3: Resume storage and text extraction"
-    status: pending
+    status: completed
   - id: "a07b5d24-6e81-4049-82a3-4d1f8b5a7e96"
     content: "[Phase 3] T4: Resume manager page"
-    status: pending
+    status: completed
   - id: "b18c6e35-7f92-415a-93b4-5e2a9c6b8f07"
     content: "[Phase 3] T5: Resume select uses stored resumes"
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -288,9 +288,9 @@ cd extension && npm test && npm run build
 
 | Todo ID | Spec task | Status |
 |---|---|---|
-| `9e6a4c13-5d70-4f38-b192-3c0e7a4f6d85` | T3 | pending |
-| `a07b5d24-6e81-4049-82a3-4d1f8b5a7e96` | T4 | pending |
-| `b18c6e35-7f92-415a-93b4-5e2a9c6b8f07` | T5 | pending |
+| `9e6a4c13-5d70-4f38-b192-3c0e7a4f6d85` | T3 | completed |
+| `a07b5d24-6e81-4049-82a3-4d1f8b5a7e96` | T4 | completed |
+| `b18c6e35-7f92-415a-93b4-5e2a9c6b8f07` | T5 | completed |
 
 ### Execution order
 
@@ -411,4 +411,4 @@ Track via YAML frontmatter `todos[].status` (source of truth for Plan Mode). Sum
 |---|---|---|---|
 | 1 — Right details Drawer | `plans/4-resume-tracker-navigation-resume-manager-phase-1.plan.md` | T1 | 0 / 1 |
 | 2 — Left navigation menu | `plans/4-resume-tracker-navigation-resume-manager-phase-2.plan.md` | T2 | 1 / 1 |
-| 3 — Resume manager and select | `plans/4-resume-tracker-navigation-resume-manager-phase-3.plan.md` | T3–T5 | 0 / 3 |
+| 3 — Resume manager and select | `plans/4-resume-tracker-navigation-resume-manager-phase-3.plan.md` | T3–T5 | 3 / 3 |

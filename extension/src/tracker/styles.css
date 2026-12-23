@@ -14,6 +14,8 @@ body {
 }
 
 .page {
+  flex: 1;
+  min-width: 0;
   max-width: 100%;
   padding: 1.25rem 1.5rem 2rem;
 }
@@ -186,21 +188,6 @@ textarea {
   background: #eef3ff;
 }
 
-.drawer button {
-  font: inherit;
-  border-radius: 6px;
-  border: 1px solid #c5ccd8;
-  background: #fff;
-  padding: 0.45rem 0.8rem;
-  cursor: pointer;
-}
-
-.drawer button.primary {
-  background: #1f4ed8;
-  border-color: #1f4ed8;
-  color: #fff;
-}
-
 .sort-button {
   display: inline-flex;
   align-items: center;
@@ -235,24 +222,6 @@ textarea {
   display: flex;
   align-items: flex-start;
   min-height: 100vh;
-}
-
-.layout-with-drawer .page {
-  flex: 1;
-  min-width: 0;
-}
-
-.drawer {
-  flex: 0 0 22rem;
-  width: 22rem;
-  min-height: 100vh;
-  padding: 1.25rem 1.1rem 1.75rem;
-  background: #fff;
-  border-right: 1px solid #d8dee8;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  outline: none;
 }
 
 .drawer-header h2 {

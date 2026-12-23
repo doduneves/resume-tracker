@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { Application } from "../domain/application";
 import { AddApplicationRow } from "./components/AddApplicationRow";
 import { ApplicationsTable } from "./components/ApplicationsTable";
 import { DetailDrawer } from "./components/DetailDrawer";
@@ -22,6 +23,8 @@ export function App() {
   } = useApplications();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [rejectingId, setRejectingId] = useState<string | null>(null);
+  const [drawerApplication, setDrawerApplication] =
+    useState<Application | null>(null);
 
   useEffect(() => {
     if (selectedId && !applications.some((row) => row.id === selectedId)) {
@@ -31,17 +34,14 @@ export function App() {
 
   const selected = applications.find((row) => row.id === selectedId) ?? null;
 
+  useEffect(() => {
+    if (selected) {
+      setDrawerApplication(selected);
+    }
+  }, [selected]);
+
   return (
-    <div className={selected ? "layout layout-with-drawer" : "layout"}>
-      {selected ? (
-        <DetailDrawer
-          application={selected}
-          onClose={() => setSelectedId(null)}
-          update={update}
-          addNote={addNote}
-          escapeEnabled={!rejectingId}
-        />
-      ) : null}
+    <div className="layout">
       <main className="page">
         <header className="header">
           <div>
@@ -71,6 +71,16 @@ export function App() {
           sortBy={sortBy}
         />
       </main>
+      {drawerApplication ? (
+        <DetailDrawer
+          application={selected ?? drawerApplication}
+          open={Boolean(selected)}
+          onClose={() => setSelectedId(null)}
+          update={update}
+          addNote={addNote}
+          escapeEnabled={!rejectingId}
+        />
+      ) : null}
       {rejectingId ? (
         <RejectionDialog
           onCancel={() => setRejectingId(null)}

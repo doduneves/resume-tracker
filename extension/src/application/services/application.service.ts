@@ -3,12 +3,18 @@ import type { ResumeId } from "../../domain/resume";
 import { DEFAULT_STAGES, isAllowedStatus } from "../../domain/status";
 import { createTimelineEntry } from "../../domain/timeline";
 import type { ApplicationRepository } from "../../storage/repositories/application.repository";
+import type { ResumeRepository } from "../../storage/repositories/resume.repository";
 import { todayIsoDate } from "./dates";
 
 export type ApplicationInput = Partial<Omit<Application, "id">>;
 
 export class ApplicationService {
-  constructor(private readonly applications: ApplicationRepository) {}
+  constructor(
+    private readonly applications: ApplicationRepository,
+    private readonly resumes?: ResumeRepository,
+  ) {
+    void this.resumes;
+  }
 
   async list(): Promise<Application[]> {
     const rows = await this.applications.list();

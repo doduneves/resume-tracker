@@ -137,6 +137,37 @@ describe("ApplicationsTable", () => {
     expect(updateStatus).not.toHaveBeenCalled();
   });
 
+  it("lists EN, PT-BR, and additional stored resumes", async () => {
+    const view = await renderTable({
+      applications: [sample({ id: "row-1", resumeId: "en" })],
+      resumes: [
+        {
+          id: "extra-1",
+          displayName: "Backend",
+          filename: "Backend.pdf",
+          blob: new Blob(["%PDF"], { type: "application/pdf" }),
+          extractedText: "text",
+          extractionStatus: "extracted",
+          uploadedAt: "2026-12-23T12:00:00.000Z",
+          updatedAt: "2026-12-23T12:00:00.000Z",
+        },
+      ],
+    });
+    container = view.container;
+    root = view.root;
+
+    const resumeSelect = container.querySelector(
+      'select[aria-label="Resume"]',
+    ) as HTMLSelectElement;
+    expect([...resumeSelect.options].map((option) => option.textContent)).toEqual([
+      "None",
+      "EN",
+      "PT-BR",
+      "Backend",
+    ]);
+    expect(resumeSelect.value).toBe("en");
+  });
+
   it("deletes a row only after confirm", async () => {
     const remove = vi.fn();
     const confirm = vi.spyOn(window, "confirm");
@@ -175,12 +206,23 @@ async function renderTable({
   updateStatus = () => undefined,
   onRejectRequest = () => undefined,
   remove = () => undefined,
+  resumes = [],
 }: {
   applications: Application[];
   update?: () => void;
   updateStatus?: (id: string, status: string) => void;
   onRejectRequest?: (id: string) => void;
   remove?: (id: string) => void;
+  resumes?: {
+    id: string;
+    displayName: string;
+    filename: string;
+    blob: Blob;
+    extractedText: string;
+    extractionStatus: "extracted" | "no-text" | "failed";
+    uploadedAt: string;
+    updatedAt: string;
+  }[];
 }) {
   const container = document.createElement("div");
   document.body.append(container);
@@ -205,6 +247,7 @@ async function renderTable({
           sortField="lastUpdated"
           sortDirection="desc"
           sortBy={() => undefined}
+          resumes={resumes}
         />
       </VocabularyServiceProvider>,
     );

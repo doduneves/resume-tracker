@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { todayIsoDate } from "../../application/services/dates";
 import type { Application } from "../../domain/application";
-import type { ResumeId } from "../../domain/resume";
+import {
+  BUILTIN_RESUME_EN,
+  BUILTIN_RESUME_PT_BR,
+  isBuiltinResumeId,
+  type Resume,
+  type ResumeId,
+} from "../../domain/resume";
 import { statusOptionsFor } from "../../domain/status";
 import { useVocabularyService } from "../hooks/VocabularyServiceContext";
 import { isoDateValue, rowStatusClass } from "../applicationView";
@@ -47,6 +53,7 @@ type ApplicationsTableProps = {
   sortField: SortableField;
   sortDirection: SortDirection;
   sortBy: (field: SortableField) => void;
+  resumes?: Resume[];
 };
 
 export function ApplicationsTable({
@@ -61,6 +68,7 @@ export function ApplicationsTable({
   sortField,
   sortDirection,
   sortBy,
+  resumes = [],
 }: ApplicationsTableProps) {
   const { suggestions, remember } = useJobTitleSuggestions();
 
@@ -154,6 +162,7 @@ export function ApplicationsTable({
                   <Field
                     row={row}
                     field={column.key}
+                    resumes={resumes}
                     suggestions={suggestions}
                     remember={remember}
                     label={column.label}
@@ -198,6 +207,7 @@ function Field({
   row,
   field,
   label,
+  resumes,
   suggestions,
   remember,
   onSave,
@@ -205,6 +215,7 @@ function Field({
   row: Application;
   field: TableField;
   label: string;
+  resumes: Resume[];
   suggestions: string[];
   remember: (value: string) => void;
   onSave: (value: string | string[]) => void;
@@ -247,6 +258,7 @@ function Field({
   }
 
   if (field === "resumeId") {
+    const additional = resumes.filter((resume) => !isBuiltinResumeId(resume.id));
     return (
       <select
         className="inline-cell"
@@ -255,8 +267,13 @@ function Field({
         onChange={(event) => onSave(event.target.value)}
       >
         <option value="">None</option>
-        <option value="en">EN</option>
-        <option value="pt-br">PT-BR</option>
+        <option value={BUILTIN_RESUME_EN}>EN</option>
+        <option value={BUILTIN_RESUME_PT_BR}>PT-BR</option>
+        {additional.map((resume) => (
+          <option key={resume.id} value={resume.id}>
+            {resume.displayName}
+          </option>
+        ))}
       </select>
     );
   }

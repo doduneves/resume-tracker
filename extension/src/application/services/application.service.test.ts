@@ -3,7 +3,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { DEFAULT_STAGES } from "../../domain/status";
 import { DB_NAME, openDatabase } from "../../storage/db";
 import { ApplicationRepository } from "../../storage/repositories/application.repository";
+import { ResumeRepository } from "../../storage/repositories/resume.repository";
 import { ApplicationService } from "./application.service";
+import { ResumeService } from "./resume.service";
+import { pdfFileWithText } from "../../test/pdfFixtures";
 import { todayIsoDate } from "./dates";
 
 describe("ApplicationService", () => {
@@ -129,6 +132,33 @@ describe("ApplicationService", () => {
         }),
       ]),
     );
+  });
+
+  it("saves built-in and stored additional resume IDs", async () => {
+    db = await openDatabase();
+    const resumes = new ResumeRepository(db);
+    const service = new ApplicationService(new ApplicationRepository(db), resumes);
+    const extra = await new ResumeService(resumes).uploadAdditional(
+      pdfFileWithText("Backend resume", "Backend.pdf"),
+    );
+
+    const created = await service.create({ company: "Acme", resumeId: "en" });
+    expect(created.resumeId).toBe("en");
+
+    const withBuiltin = await service.update({ ...created, resumeId: "pt-br" });
+    expect(withBuiltin.resumeId).toBe("pt-br");
+
+    const withExtra = await service.update({ ...created, resumeId: extra.id });
+    expect(withExtra.resumeId).toBe(extra.id);
+
+    const cleared = await service.update({ ...created, resumeId: null });
+    expect(cleared.resumeId).toBeNull();
+
+    const unknown = await service.update({
+      ...created,
+      resumeId: "missing-resume",
+    });
+    expect(unknown.resumeId).toBeNull();
   });
 
   it("appends a note timeline entry", async () => {

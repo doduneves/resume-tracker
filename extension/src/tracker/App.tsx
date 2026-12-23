@@ -4,8 +4,10 @@ import { AddApplicationRow } from "./components/AddApplicationRow";
 import { ApplicationsTable } from "./components/ApplicationsTable";
 import { DetailDrawer } from "./components/DetailDrawer";
 import { RejectionDialog } from "./components/RejectionDialog";
+import { ResumeManager } from "./components/ResumeManager";
 import { SideMenu, type TrackerSection } from "./components/SideMenu";
 import { useApplications } from "./hooks/useApplications";
+import { useResumes } from "./hooks/useResumes";
 
 export function App() {
   const {
@@ -22,6 +24,7 @@ export function App() {
     sortDirection,
     sortBy,
   } = useApplications();
+  const { resumes, refresh: refreshResumes } = useResumes();
   const [section, setSection] = useState<TrackerSection>("tracker");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [rejectingId, setRejectingId] = useState<string | null>(null);
@@ -47,7 +50,9 @@ export function App() {
     if (next !== "tracker") {
       setSelectedId(null);
       setRejectingId(null);
+      return;
     }
+    void refreshResumes();
   }
 
   return (
@@ -81,16 +86,11 @@ export function App() {
             sortField={sortField}
             sortDirection={sortDirection}
             sortBy={sortBy}
+            resumes={resumes}
           />
         </main>
       ) : (
-        <main className="page">
-          <header className="header">
-            <div>
-              <h1>Resume manager</h1>
-            </div>
-          </header>
-        </main>
+        <ResumeManager />
       )}
       {section === "tracker" && drawerApplication ? (
         <DetailDrawer

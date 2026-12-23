@@ -3,12 +3,16 @@ import type { ResumeId } from "../../domain/resume";
 import { DEFAULT_STAGES, isAllowedStatus } from "../../domain/status";
 import { createTimelineEntry } from "../../domain/timeline";
 import type { ApplicationRepository } from "../../storage/repositories/application.repository";
+import type { ResumeRepository } from "../../storage/repositories/resume.repository";
 import { todayIsoDate } from "./dates";
 
 export type ApplicationInput = Partial<Omit<Application, "id">>;
 
 export class ApplicationService {
-  constructor(private readonly applications: ApplicationRepository) {}
+  constructor(
+    private readonly applications: ApplicationRepository,
+    private readonly resumes?: ResumeRepository,
+  ) {}
 
   async list(): Promise<Application[]> {
     const rows = await this.applications.list();
@@ -30,7 +34,7 @@ export class ApplicationService {
       matchLevel: input.matchLevel ?? "",
       stack: input.stack ?? [],
       jobUrl: input.jobUrl ?? "",
-      resumeId: normalizeResumeId(input.resumeId ?? null),
+      resumeId: await this.normalizeResumeId(input.resumeId ?? null),
       stages: input.stages ?? [...DEFAULT_STAGES],
       contact: input.contact ?? "",
       timeline: [
@@ -45,7 +49,7 @@ export class ApplicationService {
     return this.applications.update({
       ...application,
       rating: normalizeRating(application.rating),
-      resumeId: normalizeResumeId(application.resumeId),
+      resumeId: await this.normalizeResumeId(application.resumeId),
     });
   }
 
@@ -113,6 +117,19 @@ export class ApplicationService {
     }
     return existing;
   }
+
+  private async normalizeResumeId(
+    resumeId: ResumeId | null,
+  ): Promise<ResumeId | null> {
+    if (resumeId === "en" || resumeId === "pt-br" || resumeId === null) {
+      return resumeId;
+    }
+    if (!this.resumes) {
+      return null;
+    }
+    const stored = await this.resumes.getById(resumeId);
+    return stored ? resumeId : null;
+  }
 }
 
 function normalizeRating(rating: number | null): number | null {
@@ -125,9 +142,3 @@ function normalizeRating(rating: number | null): number | null {
   return rating;
 }
 
-function normalizeResumeId(resumeId: ResumeId | null): ResumeId | null {
-  if (resumeId === "en" || resumeId === "pt-br" || resumeId === null) {
-    return resumeId;
-  }
-  return null;
-}

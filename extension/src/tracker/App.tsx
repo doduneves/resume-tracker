@@ -4,6 +4,7 @@ import { AddApplicationRow } from "./components/AddApplicationRow";
 import { ApplicationsTable } from "./components/ApplicationsTable";
 import { DetailDrawer } from "./components/DetailDrawer";
 import { RejectionDialog } from "./components/RejectionDialog";
+import { ResumeManager } from "./components/ResumeManager";
 import { SideMenu, type TrackerSection } from "./components/SideMenu";
 import { useApplications } from "./hooks/useApplications";
 
@@ -84,13 +85,7 @@ export function App() {
           />
         </main>
       ) : (
-        <main className="page">
-          <header className="header">
-            <div>
-              <h1>Resume manager</h1>
-            </div>
-          </header>
-        </main>
+        <ResumeManager />
       )}
       {section === "tracker" && drawerApplication ? (
         <DetailDrawer
